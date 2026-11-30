@@ -1,8 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mohamed1262005.github.io/</loc>
     <lastmod>2026-11-30</lastmod>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://mohamed1262005.github.io/assets/my_photo.jpeg</image:loc>
+      <image:caption>Mohamed Sameh, AI Engineer</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohamed1262005.github.io/assets/photos/mohamed-sameh-tan-blazer-sunglasses.jpg</image:loc>
+      <image:caption>Mohamed Sameh, AI engineer, in a tan blazer and sunglasses</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohamed1262005.github.io/assets/photos/mohamed-sameh-tan-blazer-car.jpg</image:loc>
+      <image:caption>Mohamed Sameh, AI engineer, standing in a tan blazer next to a car</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://mohamed1262005.github.io/assets/photos/mohamed-sameh-blue-jacket.jpg</image:loc>
+      <image:caption>Mohamed Sameh, AI engineer, in a blue jacket holding a drink</image:caption>
+    </image:image>
   </url>
 </urlset>
