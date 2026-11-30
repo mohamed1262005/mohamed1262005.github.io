@@ -8,6 +8,11 @@
       <image:loc>https://mohamed1262005.github.io/assets/my_photo.jpeg</image:loc>
       <image:caption>Mohamed Sameh, AI Engineer</image:caption>
     </image:image>
+  </url>
+  <url>
+    <loc>https://mohamed1262005.github.io/photos.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.5</priority>
     <image:image>
       <image:loc>https://mohamed1262005.github.io/assets/photos/1-mohamed-sameh-tan-blazer-sunglasses.jpg</image:loc>
       <image:caption>Mohamed Sameh, AI engineer, in a tan blazer and sunglasses</image:caption>
