@@ -24,13 +24,13 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": {"@type": "Person", "name": "Mohamed Sameh Abdo", "alternateName": ["المهندس محمد سامح عبده", "Eng. Mohamed Sameh Abdo", "محمد سامح", "Mohamed Sameh"], "honorificPrefix": "Eng.", "jobTitle": "AI Engineer | Python Developer | Full-Stack & IoT Developer", "description": "المهندس محمد سامح عبده، مهندس ذكاء اصطناعي، جامعة الدلتا", "url": "https://mohamed1262005.github.io/", "image": "https://mohamed1262005.github.io/assets/my_photo.jpeg", "sameAs": ["https://www.linkedin.com/in/mohamed-sameh-abdo", "https://github.com/mohamed1262005", "https://www.facebook.com/profile.php?id=61594360155903", "https://www.tiktok.com/@mohamed_sameh910", "https://www.youtube.com/@MohamedSamehAbdo"], "knowsAbout": ["Artificial Intelligence", "Computer Vision", "IoT", "Full-Stack Development", "AWS"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Delta University for Science and Technology"}}}</script>
     <title>المهندس محمد سامح عبده | مهندس ذكاء اصطناعي | Eng. Mohamed Sameh Abdo</title>
 
+    <link rel="preload" as="image" href="my_photo.jpeg" fetchpriority="high">
     <link rel="stylesheet" href="tailwind.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <link rel="stylesheet" href="assets/fonts/fa-subset.css">
 
     <style>
         :root { --cyan:#00F2FE; --blue:#38BDF8; --emerald:#10B981; --purple:#8B5CF6; --cream:#F8FAFC; --mute:#94A3B8; }
@@ -49,6 +49,14 @@
                 radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px);
             background-size: auto, auto, auto, 28px 28px;
             background-attachment: fixed;
+        }
+
+        @media (max-width: 768px) {
+            body { background-attachment: scroll; }
+            .orb { animation: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .orb { animation: none; }
         }
 
         body::after {
@@ -279,7 +287,7 @@
                 <div class="avatar-ring">
                     <div class="avatar-inner">
                         <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden">
-                            <img id="profile-img-display" src="my_photo.jpeg" alt="Mohamed Sameh" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300'">
+                            <img id="profile-img-display" fetchpriority="high" src="my_photo.jpeg" alt="Mohamed Sameh" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300'">
                         </div>
                     </div>
                 </div>
@@ -372,16 +380,16 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="lux-card spot reveal p-6">
-                    <span class="text-cyberblue font-mono text-xs mb-2 block">2023 — الماضي</span>
-                    <h3 class="text-lg font-bold text-cream mb-1">بكالوريوس الذكاء الاصطناعي</h3>
-                    <p class="text-emeraldglow text-xs font-mono mb-3">جامعة الدلتا للعلوم والتكنولوجيا</p>
-                    <p class="text-mute text-xs leading-relaxed">دراسة علوم الحاسب، التعلم الآلي والعميق، الرؤية الحاسوبية، ومعالجة اللغات الطبيعية.</p>
+                    <span class="text-cyberblue font-mono text-xs mb-2 block" data-i18n="t1_period">2023 — الماضي</span>
+                    <h3 class="text-lg font-bold text-cream mb-1" data-i18n="t1_title">بكالوريوس الذكاء الاصطناعي</h3>
+                    <p class="text-emeraldglow text-xs font-mono mb-3" data-i18n="t1_org">جامعة الدلتا للعلوم والتكنولوجيا</p>
+                    <p class="text-mute text-xs leading-relaxed" data-i18n="t1_desc">دراسة علوم الحاسب، التعلم الآلي والعميق، الرؤية الحاسوبية، ومعالجة اللغات الطبيعية.</p>
                 </div>
                 <div class="lux-card spot reveal p-6">
-                    <span class="text-cyberblue font-mono text-xs mb-2 block">2026— الحاضر</span>
-                    <h3 class="text-lg font-bold text-cream mb-1">مهندس حلول برمجية مستقل</h3>
+                    <span class="text-cyberblue font-mono text-xs mb-2 block" data-i18n="t2_period">2026— الحاضر</span>
+                    <h3 class="text-lg font-bold text-cream mb-1" data-i18n="t2_title">مهندس حلول برمجية مستقل</h3>
                     <p class="text-emeraldglow text-xs font-mono mb-3">MS Tech Solutions</p>
-                    <p class="text-mute text-xs leading-relaxed">تقديم استشارات وتطوير أنظمة الذكاء الاصطناعي، إنترنت الأشياء، ومنصات الويب للعملاء والشركات.</p>
+                    <p class="text-mute text-xs leading-relaxed" data-i18n="t2_desc">تقديم استشارات وتطوير أنظمة الذكاء الاصطناعي، إنترنت الأشياء، ومنصات الويب للعملاء والشركات.</p>
                 </div>
             </div>
         </section>
@@ -542,22 +550,22 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="lux-card spot p-6 flex flex-col justify-between">
-                    <p class="text-mute text-xs sm:text-sm italic leading-relaxed mb-4">"العمل مع المهندس محمد كان تجربة ممتازة، التزامه بدقة المواعيد واحترافيته في تنفيذ نظام B2B أضافت قيمة كبيرة لمشروعنا."</p>
+                    <p class="text-mute text-xs sm:text-sm italic leading-relaxed mb-4"><span data-i18n="q1_text">"العمل مع المهندس محمد كان تجربة ممتازة، التزامه بدقة المواعيد واحترافيته في تنفيذ نظام B2B أضافت قيمة كبيرة لمشروعنا."</span></p>
                     <div class="flex items-center gap-3 border-t border-emeraldglow/15 pt-4">
                         <div class="w-10 h-10 rounded-full bg-emeraldglow/20 flex items-center justify-center text-emeraldglow font-bold">C</div>
                         <div>
-                            <h4 class="text-cream font-bold text-xs">إدارة Celia Sweets</h4>
-                            <span class="text-mute text-[10px]">عميل منصة B2B</span>
+                            <h4 class="text-cream font-bold text-xs" data-i18n="q1_name">إدارة Celia Sweets</h4>
+                            <span class="text-mute text-[10px]" data-i18n="q1_role">عميل منصة B2B</span>
                         </div>
                     </div>
                 </div>
                 <div class="lux-card spot p-6 flex flex-col justify-between">
-                    <p class="text-mute text-xs sm:text-sm italic leading-relaxed mb-4">"يتميز بمهارات تقنية عالية وقدرة فائقة على تحويل متطلبات الذكاء الاصطناعي المعقدة إلى أنظمة بسيطة وعالية الكفاءة."</p>
+                    <p class="text-mute text-xs sm:text-sm italic leading-relaxed mb-4"><span data-i18n="q2_text">"يتميز بمهارات تقنية عالية وقدرة فائقة على تحويل متطلبات الذكاء الاصطناعي المعقدة إلى أنظمة بسيطة وعالية الكفاءة."</span></p>
                     <div class="flex items-center gap-3 border-t border-emeraldglow/15 pt-4">
                         <div class="w-10 h-10 rounded-full bg-emeraldglow/20 flex items-center justify-center text-emeraldglow font-bold">A</div>
                         <div>
-                            <h4 class="text-cream font-bold text-xs">فريق مشروع التخرج</h4>
-                            <span class="text-mute text-[10px]">جامعة الدلتا</span>
+                            <h4 class="text-cream font-bold text-xs" data-i18n="q2_name">فريق مشروع التخرج</h4>
+                            <span class="text-mute text-[10px]" data-i18n="q2_role">جامعة الدلتا</span>
                         </div>
                     </div>
                 </div>
@@ -696,7 +704,20 @@
                 f_email: "البريد الإلكتروني",
                 f_msg: "كيف يمكنني مساعدتك؟",
                 f_send: "إرسال الرسالة",
-                f_success: "تم الإرسال بنجاح! سأتواصل معك قريباً."
+                f_success: "تم الإرسال بنجاح! سأتواصل معك قريباً.",
+                t1_period: "2023 — الماضي",
+                t1_title: "بكالوريوس الذكاء الاصطناعي",
+                t1_org: "جامعة الدلتا للعلوم والتكنولوجيا",
+                t1_desc: "دراسة علوم الحاسب، التعلم الآلي والعميق، الرؤية الحاسوبية، ومعالجة اللغات الطبيعية.",
+                t2_period: "2026 — الحاضر",
+                t2_title: "مهندس حلول برمجية مستقل",
+                t2_desc: "تقديم استشارات وتطوير أنظمة الذكاء الاصطناعي، إنترنت الأشياء، ومنصات الويب للعملاء والشركات.",
+                q1_text: "\"العمل مع المهندس محمد كان تجربة ممتازة، التزامه بدقة المواعيد واحترافيته في تنفيذ نظام B2B أضافت قيمة كبيرة لمشروعنا.\"",
+                q1_name: "إدارة Celia Sweets",
+                q1_role: "عميل منصة B2B",
+                q2_text: "\"يتميز بمهارات تقنية عالية وقدرة فائقة على تحويل متطلبات الذكاء الاصطناعي المعقدة إلى أنظمة بسيطة وعالية الكفاءة.\"",
+                q2_name: "فريق مشروع التخرج",
+                q2_role: "جامعة الدلتا"
             },
             en: {
                 nav_name: "Mohamed Sameh",
@@ -751,7 +772,20 @@
                 f_email: "Email Address",
                 f_msg: "How can I help you?",
                 f_send: "Send Message",
-                f_success: "Message sent successfully! I will contact you soon."
+                f_success: "Message sent successfully! I will contact you soon.",
+                t1_period: "2023 — Past",
+                t1_title: "B.Sc. in Artificial Intelligence",
+                t1_org: "Delta University for Science and Technology",
+                t1_desc: "Studying computer science, machine learning and deep learning, computer vision, and natural language processing.",
+                t2_period: "2026 — Present",
+                t2_title: "Freelance Software Solutions Engineer",
+                t2_desc: "Providing consulting and building AI systems, IoT, and web platforms for clients and businesses.",
+                q1_text: "\"Working with Eng. Mohamed was an excellent experience. His commitment to deadlines and his professionalism in delivering the B2B system added great value to our project.\"",
+                q1_name: "Celia Sweets Management",
+                q1_role: "B2B Platform Client",
+                q2_text: "\"He has strong technical skills and a remarkable ability to turn complex AI requirements into simple, highly efficient systems.\"",
+                q2_name: "Graduation Project Team",
+                q2_role: "Delta University"
             }
         };
 
@@ -820,6 +854,7 @@
             document.documentElement.setAttribute('lang', lang);
             document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
             document.getElementById('lang-label').innerText = lang === 'ar' ? 'EN' : 'AR';
+            document.title = lang === 'ar' ? 'المهندس محمد سامح عبده | مهندس ذكاء اصطناعي | Eng. Mohamed Sameh Abdo' : 'Eng. Mohamed Sameh Abdo | AI Engineer | Python & IoT Developer';
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
@@ -864,11 +899,12 @@
             setTimeout(() => {
                 const loader = document.getElementById('loader');
                 if (!loader) return;
-                if (window.gsap) gsap.to(loader, { opacity: 0, duration: 0.6, onComplete: removeLoader });
-                else removeLoader();
+                loader.style.transition = 'opacity .6s ease';
+                loader.style.opacity = '0';
+                setTimeout(removeLoader, 650);
             }, 250);
         }
-        window.addEventListener('load', hideLoader);
+        window.addEventListener('DOMContentLoaded', hideLoader);
         setTimeout(() => { clearInterval(progTimer); removeLoader(); }, 5000);
 
         /* Scroll progress */
