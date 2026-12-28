@@ -164,7 +164,7 @@
 
         /* إطار الصورة الحي لمشاريع والشهادات */
         .proj-img-wrap {
-            position: relative; width: 100%; height: 190px; border-radius: 18px; overflow: hidden;
+            position: relative; width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 18px; overflow: hidden;
             border: 1px solid rgba(16,185,129,.35); margin-bottom: 1.2rem; background: #070C18;
             box-shadow: inset 0 0 20px rgba(0,0,0,.8);
         }
@@ -228,6 +228,15 @@
             .lux-card { box-shadow: 0 8px 20px rgba(0,0,0,0.6) !important; }
             .avatar-wrap, .avatar-ring::before, .avatar-ring::after { animation: none !important; }
         }
+        .proj-gallery { margin-bottom: 1.2rem; }
+        .proj-gallery .proj-img-wrap { margin-bottom: 8px; }
+        .proj-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .proj-thumbs img { width: 100%; height: 72px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(16,185,129,.3); cursor: zoom-in; transition: transform .35s ease, border-color .35s ease; }
+        .proj-thumbs img:hover { transform: translateY(-2px); border-color: rgba(16,185,129,.75); }
+        .proj-img-wrap img { cursor: zoom-in; }
+        .shot-lightbox { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(3,7,14,.94); cursor: zoom-out; }
+        .shot-lightbox.open { display: flex; }
+        .shot-lightbox img { max-width: 100%; max-height: 100%; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.7); }
     </style>
 </head>
 <body class="font-sans antialiased overflow-x-hidden selection:bg-emeraldglow selection:text-night">
@@ -406,13 +415,34 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" id="projects-grid">
 
+                <!-- Project: مستشار الطاقة الذكي · Smart Energy Advisor -->
+                <article class="lux-card spot reveal p-6 flex flex-col">
+                    <div class="proj-gallery">
+                        <div class="proj-img-wrap"><img loading="lazy" decoding="async" width="1280" height="720" src="energy-1.webp" data-shot="energy-1.webp" alt="مستشار الطاقة الذكي — شاشة وحدات القياس"></div>
+                        <div class="proj-thumbs">
+                            <img loading="lazy" decoding="async" width="1280" height="720" src="energy-2.webp" data-shot="energy-2.webp" alt="لوحة التحكم الرئيسية — الأرقام والقراءات الحالية">
+                            <img loading="lazy" decoding="async" width="1280" height="720" src="energy-3.webp" data-shot="energy-3.webp" alt="صفحة التنبيهات وحالة الاتصال">
+                            <img loading="lazy" decoding="async" width="1280" height="720" src="energy-4.webp" data-shot="energy-4.webp" alt="سجل القراءات المستلمة من ESP32">
+                        </div>
+                    </div>
+                    <div class="flex items-start justify-between mb-3">
+                        <span class="ico-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 2.5 5.6 13.6h4.9l-.7 7.9 7.6-11.1h-4.9z"/></svg></span><span class="num">01</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-cream mb-2">مستشار الطاقة الذكي · Smart Energy Advisor</h4>
+                    <p class="text-[10px] font-mono text-cyberblue mb-2">ESP32 · IoT · React · Node.js · PostgreSQL</p>
+                    <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p11_desc">نظام متابعة استهلاك الكهرباء في المباني — مشروع تخرجي: وحدات ESP32 على لوحة التوزيع تقرأ التيار والجهد من العدّاد، والقراءات تصل لحظيًا إلى لوحة تحكم تعرض الحمل لكل مبنى ودور وجهاز، مع تنبيه عند السحب غير الطبيعي وفاتورة شهرية بالجنيه لكل مبنى.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-emeraldglow/15">
+                        <a href="https://smart-energy-advisor-tau.vercel.app" target="_blank" rel="noopener" class="pill pill-solid"><i class="fas fa-external-link-alt text-[9px]"></i> <span data-i18n="p_visit">زيارة</span></a>
+                    </div>
+                </article>
+
                 <!-- Project 01: فلاش كاردز · Flashcards -->
                 <article class="lux-card spot reveal p-6 flex flex-col">
                     <div class="proj-img-wrap">
                         <img loading="lazy" decoding="async" width="640" height="347" src="assets/projects/flashcards.webp" alt="فلاش كاردز — تطبيق كروت الكلمات الإنجليزية">
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5.1 8 4.6 5 4.6v13c3 0 5.4.5 7 2 1.6-1.5 4-2 7-2v-13c-3 0-5.4.5-7 2z"/><path d="M12 6.6v13"/></svg></span><span class="num">01</span>
+                        <span class="ico-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5.1 8 4.6 5 4.6v13c3 0 5.4.5 7 2 1.6-1.5 4-2 7-2v-13c-3 0-5.4.5-7 2z"/><path d="M12 6.6v13"/></svg></span><span class="num">02</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">فلاش كاردز · Flashcards</h4>
                     <p class="text-[10px] font-mono text-cyberblue mb-2">HTML · JavaScript · Supabase · PWA</p>
@@ -425,15 +455,21 @@
 
                 <!-- Project 02: نَسيم الواحة · Naseem Al Waha -->
                 <article class="lux-card spot reveal p-6 flex flex-col">
-                    <div class="proj-img-wrap">
-                        <img loading="lazy" decoding="async" width="640" height="347" src="assets/projects/naseem-alwaha.webp" alt="نسيم الواحة — منصة إدارة العقارات والإيجارات">
+                    <div class="proj-gallery">
+                        <div class="proj-img-wrap"><img loading="lazy" decoding="async" width="1280" height="720" src="naseem-1.webp" data-shot="naseem-1.webp" alt="نسيم الواحة — صفحة الوحدات والأسعار بالدرهم"></div>
+                        <div class="proj-thumbs">
+                            <img loading="lazy" decoding="async" width="1280" height="720" src="naseem-2.webp" data-shot="naseem-2.webp" alt="الصفحة الرئيسية للمنصة">
+                            <img loading="lazy" decoding="async" width="1280" height="720" src="naseem-3.webp" data-shot="naseem-3.webp" alt="أقسام الموقع والمباني المميزة">
+                            <img loading="lazy" decoding="async" width="1280" height="720" src="naseem-4.webp" data-shot="naseem-4.webp" alt="صفحة المباني والوحدات المتاحة">
+                        </div>
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20V5.6l6.5-2v16.4"/><path d="M11 20V9.2l8 2.2V20"/><path d="M2.5 20h19"/><path d="M7.2 9.2h.6M7.2 12.6h.6M7.2 16h.6M14.5 13.4h.6M14.5 16.8h.6"/></svg></span><span class="num">02</span>
+                        <span class="ico-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20V5.6l6.5-2v16.4"/><path d="M11 20V9.2l8 2.2V20"/><path d="M2.5 20h19"/><path d="M7.2 9.2h.6M7.2 12.6h.6M7.2 16h.6M14.5 13.4h.6M14.5 16.8h.6"/></svg></span><span class="num">03</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">نَسيم الواحة · Naseem Al Waha</h4>
                     <p class="text-[10px] font-mono text-cyberblue mb-2">React · Vite · GitHub Pages</p>
-                    <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p8_desc">منصة إدارة عقارات وإيجارات: تصفح الوحدات والمباني، تفاصيل الوحدة وصورها، طلب إيجار، عقود وإيجار شهري، ولوحة إدارة. نسخة تجريبية ببيانات وهمية.</p>
+                    <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p8_desc">منصة إدارة عقارات وإيجارات عملتها لشركة عقارات في الإمارات: تصفح الوحدات والمباني بالصور والأسعار بالدرهم، طلب إيجار، حساب للمستأجر بعقده وإيجاره الشهري، ولوحة إدارة كاملة بالفواتير.</p>
+                    <p class="text-[11px] font-bold text-emeraldglow mb-3" data-i18n="p8_price">باكدج جاهز للتسليم · 10,000 جنيه</p>
                     <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-emeraldglow/15">
                         <a href="https://mohamed1262005.github.io/naseem-alwaha/" target="_blank" rel="noopener" class="pill pill-solid"><i class="fas fa-external-link-alt text-[9px]"></i> <span data-i18n="p_visit">زيارة</span></a>
                         <a href="https://github.com/mohamed1262005/naseem-alwaha" target="_blank" rel="noopener" class="pill"><i class="fab fa-github"></i> <span data-i18n="p_code">كود</span></a>
@@ -442,11 +478,16 @@
 
                 <!-- Project 03: دفتر · Daftar -->
                 <article class="lux-card spot reveal p-6 flex flex-col">
-                    <div class="proj-img-wrap">
-                        <img loading="lazy" decoding="async" width="640" height="347" src="assets/projects/daftar.webp" alt="دفتر — سجل ديون ومبيعات للمحلات على الموبايل">
+                    <div class="proj-gallery">
+                        <div class="proj-img-wrap"><img loading="lazy" decoding="async" width="1280" height="720" src="daftar-1.webp" data-shot="daftar-1.webp" alt="دفتر — الصفحة التعريفية للمنتج"></div>
+                        <div class="proj-thumbs">
+                            <img loading="lazy" decoding="async" width="1280" height="720" src="daftar-2.webp" data-shot="daftar-2.webp" alt="الشاشة الرئيسية: الخزنة ومبيعات الشهر وفلوس العملاء">
+                            <img loading="lazy" decoding="async" width="1280" height="720" src="daftar-3.webp" data-shot="daftar-3.webp" alt="شاشة العملاء وأرصدة كل عميل">
+                            <img loading="lazy" decoding="async" width="1280" height="720" src="daftar-4.webp" data-shot="daftar-4.webp" alt="التقارير: مبيعات ومصروفات الشهر وحركة اليوم">
+                        </div>
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.2h8.6L18 6.6V20.8H6z"/><path d="M9 8.2h6M9 11.6h6M9 15h4"/></svg></span><span class="num">03</span>
+                        <span class="ico-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.2h8.6L18 6.6V20.8H6z"/><path d="M9 8.2h6M9 11.6h6M9 15h4"/></svg></span><span class="num">04</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">دفتر · Daftar</h4>
                     <p class="text-[10px] font-mono text-cyberblue mb-2">HTML · CSS · JavaScript · IndexedDB</p>
@@ -463,7 +504,7 @@
                         <img loading="lazy" decoding="async" width="640" height="347" src="assets/projects/dose.webp" alt="جُرعة — حاسبة جرعات التخدير">
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.2l4.3 4.3"/><path d="M13.9 5.8l4.3 4.3"/><path d="M11.6 8.1l4.3 4.3"/><path d="M4 20l.9-3.8 6.7-6.7 3.9 3.9-6.7 6.7z"/></svg></span><span class="num">04</span>
+                        <span class="ico-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.2l4.3 4.3"/><path d="M13.9 5.8l4.3 4.3"/><path d="M11.6 8.1l4.3 4.3"/><path d="M4 20l.9-3.8 6.7-6.7 3.9 3.9-6.7 6.7z"/></svg></span><span class="num">05</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">جُرعة · Dose</h4>
                     <p class="text-[10px] font-mono text-cyberblue mb-2">HTML · CSS · JavaScript</p>
@@ -479,7 +520,7 @@
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&auto=format&fit=crop" alt="Smart Posture Monitor - Ergonomic Seating">
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><i class="fas fa-user-shield"></i></span><span class="num">05</span>
+                        <span class="ico-box"><i class="fas fa-user-shield"></i></span><span class="num">06</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">Smart Posture Monitor</h4>
                     <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p1_desc">نظام ذكي يعتمد على MediaPipe لمراقبة وضعية الجلوس وتحليل الزوايا وتنبيه المستخدم فورياً.</p>
@@ -495,7 +536,7 @@
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&auto=format&fit=crop" alt="Smart Glasses for Visually Impaired">
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><i class="fas fa-glasses"></i></span><span class="num">06</span>
+                        <span class="ico-box"><i class="fas fa-glasses"></i></span><span class="num">07</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">Smart Glasses for the Visually Impaired</h4>
                     <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p2_desc">نظارات ذكية مدمجة مع ESP32-CAM للتعرف على العناصر وقراءة النصوص وتوفير توجيه صوتي.</p>
@@ -511,7 +552,7 @@
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&auto=format&fit=crop" alt="Wanderly Travel Planner">
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><i class="fas fa-plane-departure"></i></span><span class="num">07</span>
+                        <span class="ico-box"><i class="fas fa-plane-departure"></i></span><span class="num">08</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">Wanderly Travel Planner</h4>
                     <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p3_desc">منظومة سفر رقمية متكاملة لتقديم حلول حجز وتخطيط ذكية باستخدام React وFirebase.</p>
@@ -527,7 +568,7 @@
                         <img width="800" height="400" loading="lazy" decoding="async" src="assets/celia.webp" alt="Celia Sweets B2B Wholesale Platform">
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><i class="fas fa-store"></i></span><span class="num">08</span>
+                        <span class="ico-box"><i class="fas fa-store"></i></span><span class="num">09</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">Celia Premium Sweets B2B Platform</h4>
                     <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p4_desc">منصة B2B متكاملة لطلب الجملة مع نظام QR Code وتحديثات فورية للمخزون ولوحة تحكم للإدارة.</p>
@@ -542,7 +583,7 @@
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&auto=format&fit=crop" alt="Smart Plant Care IoT System">
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><i class="fas fa-seedling"></i></span><span class="num">09</span>
+                        <span class="ico-box"><i class="fas fa-seedling"></i></span><span class="num">10</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">Smart Plant Care IoT System</h4>
                     <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p5_desc">نظام ري ومراقبة ذكي يعتمد على ESP32 ومستشعرات الرطوبة والضوء مع الربط بسحابة Blynk.</p>
@@ -558,7 +599,7 @@
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=600&auto=format&fit=crop" alt="VisionGlide Laptop Control via Gestures">
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><i class="fas fa-laptop-code"></i></span><span class="num">10</span>
+                        <span class="ico-box"><i class="fas fa-laptop-code"></i></span><span class="num">11</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">VisionGlide: Adaptive Gesture Interface</h4>
                     <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p6_desc">منظومة ذكاء اصطناعي متعددة الوسائط للتحكم بمؤشر الحاسوب بتتبع حركة العين وإيماءات الوجه.</p>
@@ -710,9 +751,11 @@
                 p5_desc: "نظام ري ومراقبة ذكي يعتمد على ESP32 ومستشعرات الرطوبة والضوء مع الربط بسحابة Blynk.",
                 p6_desc: "منظومة ذكاء اصطناعي متعددة الوسائط للتحكم بمؤشر الحاسوب بتتبع حركة العين وإيماءات الوجه.",
                 p7_desc: "تطبيق لتعلّم مفردات الإنجليزية بالعربي: كتب وأقسام، كروت يومية ومراجعة متباعدة، تدريب على نطق الجمل، ومحادثة بالذكاء الاصطناعي، مع مزامنة تقدمك بين أجهزتك.",
-                p8_desc: "منصة إدارة عقارات وإيجارات: تصفح الوحدات والمباني، تفاصيل الوحدة وصورها، طلب إيجار، عقود وإيجار شهري، ولوحة إدارة. نسخة تجريبية ببيانات وهمية.",
+                p8_desc: "منصة إدارة عقارات وإيجارات عملتها لشركة عقارات في الإمارات: تصفح الوحدات والمباني بالصور والأسعار بالدرهم، طلب إيجار، حساب للمستأجر بعقده وإيجاره الشهري، ولوحة إدارة كاملة بالفواتير.",
                 p9_desc: "سجل ديون ومبيعات للمحلات: سجّل البيعة والمصروف والدفعة، وتابع رصيد كل عميل وخزنة المحل والشهر، مع تذكير واتساب وكشف حساب. يشتغل من غير إنترنت.",
                 p10_desc: "حاسبة جرعات التخدير: تدخل بيانات المريض والتحاليل والحالة السريرية فتطلع خطة الجرعات مع القاعدة المنشورة ومصدرها لكل قرار، وورقة قابلة للطباعة. نموذج تعليمي للتدريب — ليس أداة للاستخدام السريري.",
+                p11_desc: "نظام متابعة استهلاك الكهرباء في المباني — مشروع تخرجي: وحدات ESP32 على لوحة التوزيع تقرأ التيار والجهد من العدّاد، والقراءات تصل لحظيًا إلى لوحة تحكم تعرض الحمل لكل مبنى ودور وجهاز، مع تنبيه عند السحب غير الطبيعي وفاتورة شهرية بالجنيه لكل مبنى.",
+                p8_price: "باكدج جاهز للتسليم · 10,000 جنيه",
                 vault_title: "خزنة الشهادات المعتمدة",
                 vault_subtitle: "شهادات موثقة رسمياً، اعتمادات سحابية، وإنجازات في الذكاء الاصطناعي.",
                 search_placeholder: "ابحث عن الشهادات...",
@@ -773,9 +816,11 @@
                 p5_desc: "A smart irrigation system built on ESP32, environmental sensors, and Blynk cloud integration.",
                 p6_desc: "A multimodal AI system that controls the computer cursor through eye-tracking and facial gestures.",
                 p7_desc: "An Arabic-first English vocabulary app: books and parts, daily cards with spaced review, sentence shadowing and pronunciation checks, an AI conversation partner, and progress synced across your devices.",
-                p8_desc: "A property management and rentals platform: browse units and buildings, unit details and photos, rent requests, contracts and monthly rent, plus an admin dashboard. Demo build with sample data.",
+                p8_desc: "A rental management platform built for a UAE real-estate company: browse units and buildings with photos and prices in dirham, send a rent request, a tenant account with its contract and monthly rent, and a full admin dashboard with invoices.",
                 p9_desc: "A phone-first ledger for small shops: record a sale, an expense or a payment, and follow each customer balance, the cash box and the month. It writes the WhatsApp reminder and the statement, and works offline.",
                 p10_desc: "An anaesthesia dose calculator: enter patient data, labs and clinical state to get a dose plan with the published rule and source behind each decision, plus a printable patient sheet. Educational training model, not a clinical tool.",
+                p11_desc: "An electricity monitoring system for buildings (my graduation project): ESP32 units on the distribution board read current and voltage at the meter and stream readings live to a dashboard showing the load for every building, floor and device, with alerts on abnormal draw and a monthly bill in EGP per building.",
+                p8_price: "Ready-to-deliver package · EGP 10,000",
                 vault_title: "Official Credential Vault",
                 vault_subtitle: "Directly verified credentials, Cloud certifications, and AI achievements.",
                 search_placeholder: "Search certifications...",
@@ -1050,6 +1095,24 @@
             } catch (err) { alert("Error sending message."); }
             finally { btn.disabled = false; }
         });
+    </script>
+
+    <div id="shot-lightbox" class="shot-lightbox" aria-hidden="true"><img id="shot-lightbox-img" alt=""></div>
+    <script>
+    (function () {
+        var lb = document.getElementById('shot-lightbox');
+        var lbImg = document.getElementById('shot-lightbox-img');
+        function openShot(src) { lbImg.src = src; lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+        function closeShot() { lb.classList.remove('open'); document.body.style.overflow = ''; lbImg.removeAttribute('src'); }
+        document.addEventListener('click', function (e) {
+            var shot = e.target.closest('[data-shot]');
+            if (shot) { e.preventDefault(); openShot(shot.getAttribute('data-shot')); return; }
+            if (lb.classList.contains('open')) closeShot();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && lb.classList.contains('open')) closeShot();
+        });
+    })();
     </script>
 </body>
 </html>
