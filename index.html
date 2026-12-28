@@ -215,9 +215,6 @@
 
         .cert-matte { background: #0B1120; }
 
-        #loader { position: fixed; inset: 0; background: #05080E; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .mark-loader { width: 104px; height: 104px; font-size: 2rem; border-width: 2px; box-shadow: 0 0 40px rgba(16,185,129,.4); animation: pulse 2s ease-in-out infinite; }
-        @keyframes pulse { 0%,100% { box-shadow: 0 0 24px rgba(16,185,129,.3); } 50% { box-shadow: 0 0 56px rgba(16,185,129,.7); } }
         #neural-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
 
         .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
@@ -235,26 +232,13 @@
 </head>
 <body class="font-sans antialiased overflow-x-hidden selection:bg-emeraldglow selection:text-night">
 
-    <div id="loader">
-        <div class="w-64 px-4 flex flex-col items-center">
-            <div class="mark mark-loader mb-7"><span>MS</span><img src="assets/logo-mark.webp" alt="MS" onerror="this.style.display='none'"></div>
-            <div class="flex justify-between w-full text-[11px] text-emeraldglow font-mono mb-2 tracking-widest uppercase">
-                <span id="loader-status">Initializing AI Core...</span>
-                <span id="loader-percent">0%</span>
-            </div>
-            <div class="h-1 w-full bg-white/10 rounded-full overflow-hidden">
-                <div id="loader-bar" class="h-full bg-gradient-to-r from-emeraldglow via-cyanglow to-purpleglow w-0 transition-all duration-150"></div>
-            </div>
-        </div>
-    </div>
-
     <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
     <canvas id="neural-canvas"></canvas>
     <div class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-emeraldglow via-cyanglow to-purpleglow z-50 transition-all duration-100" id="scroll-progress" style="width: 0%"></div>
 
     <nav class="nav-pill">
         <a href="#top" class="flex items-center gap-3">
-            <span class="mark mark-nav"><span>MS</span><img src="assets/logo-mark.webp" alt="MS" onerror="this.style.display='none'"></span>
+            <span class="mark mark-nav"><span>MS</span><img width="160" height="160" src="assets/logo-mark.webp" alt="MS" onerror="this.style.display='none'"></span>
             <span class="text-cream font-bold text-sm sm:text-base" data-i18n="nav_name">محمد سامح</span>
         </a>
 
@@ -266,7 +250,6 @@
                 <li><a href="#skills" class="hover:text-emeraldglow transition-colors" data-i18n="nav_skills">المهارات</a></li>
                 <li><a href="#projects" class="hover:text-emeraldglow transition-colors" data-i18n="nav_projects">المشاريع</a></li>
                 <li><a href="#vault" class="hover:text-emeraldglow transition-colors" data-i18n="nav_vault">الشهادات</a></li>
-                <li><a href="#testimonials" class="hover:text-emeraldglow transition-colors" data-i18n="nav_testimonials">الآراء</a></li>
                 <li><a href="#contact" class="hover:text-emeraldglow transition-colors" data-i18n="nav_contact">تواصل معي</a></li>
             </ul>
             <button onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-emeraldglow to-cyanglow text-night text-[11px] font-mono font-bold hover:brightness-110 transition-all flex items-center gap-1.5 cursor-pointer">
@@ -275,7 +258,7 @@
         </div>
     </nav>
 
-    <div id="top" class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 pt-28 pb-16">
+    <main id="top" class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 pt-28 pb-16">
 
         <!-- HERO SECTION (صورة البروفايل الحية) -->
         <header class="lux-card spot no-lift text-center px-6 py-12 sm:py-16 mb-8 reveal overflow-hidden">
@@ -287,11 +270,11 @@
                 <div class="avatar-ring">
                     <div class="avatar-inner">
                         <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden">
-                            <img id="profile-img-display" fetchpriority="high" src="my_photo.jpeg" alt="Mohamed Sameh" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300'">
+                            <img width="640" height="640" id="profile-img-display" fetchpriority="high" src="my_photo.jpeg" alt="Mohamed Sameh" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500">
                         </div>
                     </div>
                 </div>
-                <div class="mark logo-badge" title="Mohamed Sameh — MS"><span>MS</span><img src="assets/logo-mark.webp" alt="MS logo" onerror="this.style.display='none'"></div>
+                <div class="mark logo-badge" title="Mohamed Sameh — MS"><span>MS</span><img width="160" height="160" src="assets/logo-mark.webp" alt="MS logo" onerror="this.style.display='none'"></div>
             </div>
 
             <h1 class="grad-text text-4xl sm:text-6xl font-extrabold leading-tight mb-3" data-i18n="hero_title">المهندس محمد سامح عبده</h1>
@@ -312,7 +295,7 @@
         <!-- STATS -->
         <div class="lux-card no-lift grid grid-cols-3 py-6 mb-14 reveal">
             <div class="stat text-center px-2">
-                <div class="text-3xl sm:text-5xl font-extrabold grad-text"><span class="count" data-to="6" data-suffix="+">6+</span></div>
+                <div class="text-3xl sm:text-5xl font-extrabold grad-text"><span class="count" data-to="10" data-suffix="+">10+</span></div>
                 <div class="text-mute text-[11px] sm:text-xs font-bold mt-1" data-i18n="stat_1">مشاريع منجزة</div>
             </div>
             <div class="stat text-center px-2">
@@ -329,7 +312,7 @@
         <section id="about" class="lux-card spot no-lift p-7 sm:p-10 mb-16 reveal">
             <div class="grid md:grid-cols-[300px_1fr] gap-8 md:gap-12 items-center">
                 <figure class="logo-frame w-64 md:w-full mx-auto">
-                    <img loading="lazy" decoding="async" src="assets/logo.webp" alt="Mohamed Sameh — AI Engineer logo" onerror="this.closest('figure').style.display='none'">
+                    <img width="700" height="700" loading="lazy" decoding="async" src="assets/logo.webp" alt="Mohamed Sameh — AI Engineer logo" onerror="this.closest('figure').style.display='none'">
                 </figure>
                 <div class="text-center md:text-start">
                     <div class="eyebrow justify-center md:justify-start"><span>01 — ABOUT</span><i></i></div>
@@ -423,13 +406,80 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" id="projects-grid">
 
+                <!-- Project 01: فلاش كاردز · Flashcards -->
+                <article class="lux-card spot reveal p-6 flex flex-col">
+                    <div class="proj-img-wrap">
+                        <img loading="lazy" decoding="async" width="640" height="347" src="assets/projects/flashcards.webp" alt="فلاش كاردز — تطبيق كروت الكلمات الإنجليزية">
+                    </div>
+                    <div class="flex items-start justify-between mb-3">
+                        <span class="ico-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5.1 8 4.6 5 4.6v13c3 0 5.4.5 7 2 1.6-1.5 4-2 7-2v-13c-3 0-5.4.5-7 2z"/><path d="M12 6.6v13"/></svg></span><span class="num">01</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-cream mb-2">فلاش كاردز · Flashcards</h4>
+                    <p class="text-[10px] font-mono text-cyberblue mb-2">HTML · JavaScript · Supabase · PWA</p>
+                    <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p7_desc">تطبيق لتعلّم مفردات الإنجليزية بالعربي: كتب وأقسام، كروت يومية ومراجعة متباعدة، تدريب على نطق الجمل، ومحادثة بالذكاء الاصطناعي، مع مزامنة تقدمك بين أجهزتك.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-emeraldglow/15">
+                        <a href="https://mohamed1262005.github.io/flashcards/" target="_blank" rel="noopener" class="pill pill-solid"><i class="fas fa-external-link-alt text-[9px]"></i> <span data-i18n="p_visit">زيارة</span></a>
+                        <a href="https://github.com/mohamed1262005/flashcards" target="_blank" rel="noopener" class="pill"><i class="fab fa-github"></i> <span data-i18n="p_code">كود</span></a>
+                    </div>
+                </article>
+
+                <!-- Project 02: نَسيم الواحة · Naseem Al Waha -->
+                <article class="lux-card spot reveal p-6 flex flex-col">
+                    <div class="proj-img-wrap">
+                        <img loading="lazy" decoding="async" width="640" height="347" src="assets/projects/naseem-alwaha.webp" alt="نسيم الواحة — منصة إدارة العقارات والإيجارات">
+                    </div>
+                    <div class="flex items-start justify-between mb-3">
+                        <span class="ico-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20V5.6l6.5-2v16.4"/><path d="M11 20V9.2l8 2.2V20"/><path d="M2.5 20h19"/><path d="M7.2 9.2h.6M7.2 12.6h.6M7.2 16h.6M14.5 13.4h.6M14.5 16.8h.6"/></svg></span><span class="num">02</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-cream mb-2">نَسيم الواحة · Naseem Al Waha</h4>
+                    <p class="text-[10px] font-mono text-cyberblue mb-2">React · Vite · GitHub Pages</p>
+                    <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p8_desc">منصة إدارة عقارات وإيجارات: تصفح الوحدات والمباني، تفاصيل الوحدة وصورها، طلب إيجار، عقود وإيجار شهري، ولوحة إدارة. نسخة تجريبية ببيانات وهمية.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-emeraldglow/15">
+                        <a href="https://mohamed1262005.github.io/naseem-alwaha/" target="_blank" rel="noopener" class="pill pill-solid"><i class="fas fa-external-link-alt text-[9px]"></i> <span data-i18n="p_visit">زيارة</span></a>
+                        <a href="https://github.com/mohamed1262005/naseem-alwaha" target="_blank" rel="noopener" class="pill"><i class="fab fa-github"></i> <span data-i18n="p_code">كود</span></a>
+                    </div>
+                </article>
+
+                <!-- Project 03: دفتر · Daftar -->
+                <article class="lux-card spot reveal p-6 flex flex-col">
+                    <div class="proj-img-wrap">
+                        <img loading="lazy" decoding="async" width="640" height="347" src="assets/projects/daftar.webp" alt="دفتر — سجل ديون ومبيعات للمحلات على الموبايل">
+                    </div>
+                    <div class="flex items-start justify-between mb-3">
+                        <span class="ico-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.2h8.6L18 6.6V20.8H6z"/><path d="M9 8.2h6M9 11.6h6M9 15h4"/></svg></span><span class="num">03</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-cream mb-2">دفتر · Daftar</h4>
+                    <p class="text-[10px] font-mono text-cyberblue mb-2">HTML · CSS · JavaScript · IndexedDB</p>
+                    <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p9_desc">سجل ديون ومبيعات للمحلات: سجّل البيعة والمصروف والدفعة، وتابع رصيد كل عميل وخزنة المحل والشهر، مع تذكير واتساب وكشف حساب. يشتغل من غير إنترنت.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-emeraldglow/15">
+                        <a href="https://mohamed1262005.github.io/daftar/" target="_blank" rel="noopener" class="pill pill-solid"><i class="fas fa-external-link-alt text-[9px]"></i> <span data-i18n="p_visit">زيارة</span></a>
+                        <a href="https://github.com/mohamed1262005/daftar" target="_blank" rel="noopener" class="pill"><i class="fab fa-github"></i> <span data-i18n="p_code">كود</span></a>
+                    </div>
+                </article>
+
+                <!-- Project 04: جُرعة · Dose -->
+                <article class="lux-card spot reveal p-6 flex flex-col">
+                    <div class="proj-img-wrap">
+                        <img loading="lazy" decoding="async" width="640" height="347" src="assets/projects/dose.webp" alt="جُرعة — حاسبة جرعات التخدير">
+                    </div>
+                    <div class="flex items-start justify-between mb-3">
+                        <span class="ico-box"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.2l4.3 4.3"/><path d="M13.9 5.8l4.3 4.3"/><path d="M11.6 8.1l4.3 4.3"/><path d="M4 20l.9-3.8 6.7-6.7 3.9 3.9-6.7 6.7z"/></svg></span><span class="num">04</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-cream mb-2">جُرعة · Dose</h4>
+                    <p class="text-[10px] font-mono text-cyberblue mb-2">HTML · CSS · JavaScript</p>
+                    <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p10_desc">حاسبة جرعات التخدير: تدخل بيانات المريض والتحاليل والحالة السريرية فتطلع خطة الجرعات مع القاعدة المنشورة ومصدرها لكل قرار، وورقة قابلة للطباعة. نموذج تعليمي للتدريب — ليس أداة للاستخدام السريري.</p>
+                    <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-emeraldglow/15">
+                        <a href="https://anaesthesia-dose-mohamed1262005s-projects.vercel.app" target="_blank" rel="noopener" class="pill pill-solid"><i class="fas fa-external-link-alt text-[9px]"></i> <span data-i18n="p_visit">زيارة</span></a>
+                    </div>
+                </article>
+
                 <!-- Project 1: Smart Posture Monitor -->
                 <article class="lux-card spot reveal p-6 flex flex-col">
                     <div class="proj-img-wrap">
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&auto=format&fit=crop" alt="Smart Posture Monitor - Ergonomic Seating">
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><i class="fas fa-user-shield"></i></span><span class="num">01</span>
+                        <span class="ico-box"><i class="fas fa-user-shield"></i></span><span class="num">05</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">Smart Posture Monitor</h4>
                     <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p1_desc">نظام ذكي يعتمد على MediaPipe لمراقبة وضعية الجلوس وتحليل الزوايا وتنبيه المستخدم فورياً.</p>
@@ -445,7 +495,7 @@
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&auto=format&fit=crop" alt="Smart Glasses for Visually Impaired">
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><i class="fas fa-glasses"></i></span><span class="num">02</span>
+                        <span class="ico-box"><i class="fas fa-glasses"></i></span><span class="num">06</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">Smart Glasses for the Visually Impaired</h4>
                     <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p2_desc">نظارات ذكية مدمجة مع ESP32-CAM للتعرف على العناصر وقراءة النصوص وتوفير توجيه صوتي.</p>
@@ -461,7 +511,7 @@
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&auto=format&fit=crop" alt="Wanderly Travel Planner">
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><i class="fas fa-plane-departure"></i></span><span class="num">03</span>
+                        <span class="ico-box"><i class="fas fa-plane-departure"></i></span><span class="num">07</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">Wanderly Travel Planner</h4>
                     <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p3_desc">منظومة سفر رقمية متكاملة لتقديم حلول حجز وتخطيط ذكية باستخدام React وFirebase.</p>
@@ -473,10 +523,10 @@
                 <!-- Project 4: Celia Premium Sweets B2B Platform -->
                 <article class="lux-card spot reveal p-6 flex flex-col">
                     <div class="proj-img-wrap">
-                        <img loading="lazy" decoding="async" src="assets/celia.webp" alt="Celia Sweets B2B Wholesale Platform">
+                        <img width="800" height="400" loading="lazy" decoding="async" src="assets/celia.webp" alt="Celia Sweets B2B Wholesale Platform">
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><i class="fas fa-store"></i></span><span class="num">04</span>
+                        <span class="ico-box"><i class="fas fa-store"></i></span><span class="num">08</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">Celia Premium Sweets B2B Platform</h4>
                     <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p4_desc">منصة B2B متكاملة لطلب الجملة مع نظام QR Code وتحديثات فورية للمخزون ولوحة تحكم للإدارة.</p>
@@ -491,7 +541,7 @@
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&auto=format&fit=crop" alt="Smart Plant Care IoT System">
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><i class="fas fa-seedling"></i></span><span class="num">05</span>
+                        <span class="ico-box"><i class="fas fa-seedling"></i></span><span class="num">09</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">Smart Plant Care IoT System</h4>
                     <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p5_desc">نظام ري ومراقبة ذكي يعتمد على ESP32 ومستشعرات الرطوبة والضوء مع الربط بسحابة Blynk.</p>
@@ -507,7 +557,7 @@
                         <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=600&auto=format&fit=crop" alt="VisionGlide Laptop Control via Gestures">
                     </div>
                     <div class="flex items-start justify-between mb-3">
-                        <span class="ico-box"><i class="fas fa-laptop-code"></i></span><span class="num">06</span>
+                        <span class="ico-box"><i class="fas fa-laptop-code"></i></span><span class="num">10</span>
                     </div>
                     <h4 class="text-lg font-bold text-cream mb-2">VisionGlide: Adaptive Gesture Interface</h4>
                     <p class="text-mute text-xs sm:text-sm mb-4 leading-relaxed" data-i18n="p6_desc">منظومة ذكاء اصطناعي متعددة الوسائط للتحكم بمؤشر الحاسوب بتتبع حركة العين وإيماءات الوجه.</p>
@@ -541,41 +591,10 @@
             </div>
         </section>
 
-        <!-- TESTIMONIALS SECTION -->
-        <section id="testimonials" class="mb-16 reveal">
-            <div class="text-center mb-8">
-                <div class="eyebrow center"><i></i><span>07 — TESTIMONIALS</span><i></i></div>
-                <h2 class="text-2xl sm:text-4xl font-bold text-cream mb-2" data-i18n="testi_title">آراء العملاء والشركاء</h2>
-                <p class="text-mute text-xs sm:text-sm max-w-lg mx-auto" data-i18n="testi_subtitle">انطباعات زملائي والعملاء الذين تعاملت معهم في المشاريع البرمجية.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="lux-card spot p-6 flex flex-col justify-between">
-                    <p class="text-mute text-xs sm:text-sm italic leading-relaxed mb-4"><span data-i18n="q1_text">"العمل مع المهندس محمد كان تجربة ممتازة، التزامه بدقة المواعيد واحترافيته في تنفيذ نظام B2B أضافت قيمة كبيرة لمشروعنا."</span></p>
-                    <div class="flex items-center gap-3 border-t border-emeraldglow/15 pt-4">
-                        <div class="w-10 h-10 rounded-full bg-emeraldglow/20 flex items-center justify-center text-emeraldglow font-bold">C</div>
-                        <div>
-                            <h4 class="text-cream font-bold text-xs" data-i18n="q1_name">إدارة Celia Sweets</h4>
-                            <span class="text-mute text-[10px]" data-i18n="q1_role">عميل منصة B2B</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="lux-card spot p-6 flex flex-col justify-between">
-                    <p class="text-mute text-xs sm:text-sm italic leading-relaxed mb-4"><span data-i18n="q2_text">"يتميز بمهارات تقنية عالية وقدرة فائقة على تحويل متطلبات الذكاء الاصطناعي المعقدة إلى أنظمة بسيطة وعالية الكفاءة."</span></p>
-                    <div class="flex items-center gap-3 border-t border-emeraldglow/15 pt-4">
-                        <div class="w-10 h-10 rounded-full bg-emeraldglow/20 flex items-center justify-center text-emeraldglow font-bold">A</div>
-                        <div>
-                            <h4 class="text-cream font-bold text-xs" data-i18n="q2_name">فريق مشروع التخرج</h4>
-                            <span class="text-mute text-[10px]" data-i18n="q2_role">جامعة الدلتا</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- CONTACT SECTION -->
         <section id="contact" class="dark-card p-7 sm:p-12 mb-8 reveal overflow-hidden">
             <div class="relative z-10">
-                <div class="eyebrow"><span>08 — CONTACT</span><i></i></div>
+                <div class="eyebrow"><span>07 — CONTACT</span><i></i></div>
                 <h2 class="text-2xl sm:text-4xl font-bold text-cream mb-2" data-i18n="contact_title">تواصل معي</h2>
                 <p class="text-mute text-xs sm:text-sm mb-8 max-w-xl" data-i18n="contact_subtitle">عندك فكرة مشروع أو فرصة تعاون؟ راسلني وهرد عليك في أقرب وقت.</p>
 
@@ -614,10 +633,10 @@
             </div>
         </section>
 
-    </div>
+    </main>
 
     <footer class="relative z-10 border-t border-emeraldglow/20 bg-black/60 backdrop-blur-md py-7 text-center text-mute text-[11px] font-mono">
-        <div class="flex justify-center mb-3"><span class="mark" style="width:34px;height:34px;font-size:.7rem"><span>MS</span><img src="assets/logo-mark.webp" alt="MS" onerror="this.style.display='none'"></span></div>
+        <div class="flex justify-center mb-3"><span class="mark" style="width:34px;height:34px;font-size:.7rem"><span>MS</span><img width="160" height="160" src="assets/logo-mark.webp" alt="MS" onerror="this.style.display='none'"></span></div>
         <p>© 2026 <span class="grad-text font-bold">Mohamed Sameh</span>. All rights reserved.</p>
     </footer>
 
@@ -630,7 +649,7 @@
             <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-cream mb-1">Title</h3>
             <p id="modal-issuer" class="text-[11px] font-mono text-emeraldglow mb-4">Issuer</p>
             <div class="w-full h-80 sm:h-96 cert-matte rounded-2xl border border-emeraldglow/30 flex items-center justify-center relative mb-5 p-2 bg-[#060913]">
-                <img id="modal-cert-img" src="" alt="Certificate" class="max-w-full max-h-full object-contain">
+                <img id="modal-cert-img" alt="Certificate" decoding="async" class="max-w-full max-h-full object-contain">
             </div>
             <div class="flex justify-end gap-2">
                 <a id="modal-verify-btn" href="#" target="_blank" class="btn-gold !py-2.5 !px-5 !text-[11px]">Open / Verify</a>
@@ -659,7 +678,6 @@
                 nav_skills: "المهارات",
                 nav_projects: "المشاريع",
                 nav_vault: "الشهادات",
-                nav_testimonials: "الآراء",
                 nav_contact: "تواصل معي",
                 availability: "متاح للعمل الحر والتعاون",
                 hero_title: "المهندس محمد سامح عبده",
@@ -690,10 +708,12 @@
                 p4_desc: "منصة B2B متكاملة لطلب الجملة مع نظام QR Code وتحديثات فورية للمخزون ولوحة تحكم للإدارة.",
                 p5_desc: "نظام ري ومراقبة ذكي يعتمد على ESP32 ومستشعرات الرطوبة والضوء مع الربط بسحابة Blynk.",
                 p6_desc: "منظومة ذكاء اصطناعي متعددة الوسائط للتحكم بمؤشر الحاسوب بتتبع حركة العين وإيماءات الوجه.",
+                p7_desc: "تطبيق لتعلّم مفردات الإنجليزية بالعربي: كتب وأقسام، كروت يومية ومراجعة متباعدة، تدريب على نطق الجمل، ومحادثة بالذكاء الاصطناعي، مع مزامنة تقدمك بين أجهزتك.",
+                p8_desc: "منصة إدارة عقارات وإيجارات: تصفح الوحدات والمباني، تفاصيل الوحدة وصورها، طلب إيجار، عقود وإيجار شهري، ولوحة إدارة. نسخة تجريبية ببيانات وهمية.",
+                p9_desc: "سجل ديون ومبيعات للمحلات: سجّل البيعة والمصروف والدفعة، وتابع رصيد كل عميل وخزنة المحل والشهر، مع تذكير واتساب وكشف حساب. يشتغل من غير إنترنت.",
+                p10_desc: "حاسبة جرعات التخدير: تدخل بيانات المريض والتحاليل والحالة السريرية فتطلع خطة الجرعات مع القاعدة المنشورة ومصدرها لكل قرار، وورقة قابلة للطباعة. نموذج تعليمي للتدريب — ليس أداة للاستخدام السريري.",
                 vault_title: "خزنة الشهادات المعتمدة",
                 vault_subtitle: "شهادات موثقة رسمياً، اعتمادات سحابية، وإنجازات في الذكاء الاصطناعي.",
-                testi_title: "آراء العملاء والشركاء",
-                testi_subtitle: "انطباعات زملائي والعملاء الذين تعاملت معهم في المشاريع البرمجية.",
                 search_placeholder: "ابحث عن الشهادات...",
                 no_results: "لا توجد شهادات مطابقة.",
                 contact_title: "تواصل معي",
@@ -711,13 +731,7 @@
                 t1_desc: "دراسة علوم الحاسب، التعلم الآلي والعميق، الرؤية الحاسوبية، ومعالجة اللغات الطبيعية.",
                 t2_period: "2026 — الحاضر",
                 t2_title: "مهندس حلول برمجية مستقل",
-                t2_desc: "تقديم استشارات وتطوير أنظمة الذكاء الاصطناعي، إنترنت الأشياء، ومنصات الويب للعملاء والشركات.",
-                q1_text: "\"العمل مع المهندس محمد كان تجربة ممتازة، التزامه بدقة المواعيد واحترافيته في تنفيذ نظام B2B أضافت قيمة كبيرة لمشروعنا.\"",
-                q1_name: "إدارة Celia Sweets",
-                q1_role: "عميل منصة B2B",
-                q2_text: "\"يتميز بمهارات تقنية عالية وقدرة فائقة على تحويل متطلبات الذكاء الاصطناعي المعقدة إلى أنظمة بسيطة وعالية الكفاءة.\"",
-                q2_name: "فريق مشروع التخرج",
-                q2_role: "جامعة الدلتا"
+                t2_desc: "تقديم استشارات وتطوير أنظمة الذكاء الاصطناعي، إنترنت الأشياء، ومنصات الويب للعملاء والشركات."
             },
             en: {
                 nav_name: "Mohamed Sameh",
@@ -727,7 +741,6 @@
                 nav_skills: "Skills",
                 nav_projects: "Projects",
                 nav_vault: "Credentials",
-                nav_testimonials: "Testimonials",
                 nav_contact: "Contact",
                 availability: "Available for Freelance & Collaboration",
                 hero_title: "Eng. Mohamed Sameh Abdo",
@@ -758,10 +771,12 @@
                 p4_desc: "A full B2B wholesale platform with QR codes, live stock updates, and an admin dashboard.",
                 p5_desc: "A smart irrigation system built on ESP32, environmental sensors, and Blynk cloud integration.",
                 p6_desc: "A multimodal AI system that controls the computer cursor through eye-tracking and facial gestures.",
+                p7_desc: "An Arabic-first English vocabulary app: books and parts, daily cards with spaced review, sentence shadowing and pronunciation checks, an AI conversation partner, and progress synced across your devices.",
+                p8_desc: "A property management and rentals platform: browse units and buildings, unit details and photos, rent requests, contracts and monthly rent, plus an admin dashboard. Demo build with sample data.",
+                p9_desc: "A phone-first ledger for small shops: record a sale, an expense or a payment, and follow each customer balance, the cash box and the month. It writes the WhatsApp reminder and the statement, and works offline.",
+                p10_desc: "An anaesthesia dose calculator: enter patient data, labs and clinical state to get a dose plan with the published rule and source behind each decision, plus a printable patient sheet. Educational training model, not a clinical tool.",
                 vault_title: "Official Credential Vault",
                 vault_subtitle: "Directly verified credentials, Cloud certifications, and AI achievements.",
-                testi_title: "Client & Partner Testimonials",
-                testi_subtitle: "Feedback from colleagues and clients I have collaborated with.",
                 search_placeholder: "Search certifications...",
                 no_results: "No matching certificates found.",
                 contact_title: "Get In Touch",
@@ -780,12 +795,6 @@
                 t2_period: "2026 — Present",
                 t2_title: "Freelance Software Solutions Engineer",
                 t2_desc: "Providing consulting and building AI systems, IoT, and web platforms for clients and businesses.",
-                q1_text: "\"Working with Eng. Mohamed was an excellent experience. His commitment to deadlines and his professionalism in delivering the B2B system added great value to our project.\"",
-                q1_name: "Celia Sweets Management",
-                q1_role: "B2B Platform Client",
-                q2_text: "\"He has strong technical skills and a remarkable ability to turn complex AI requirements into simple, highly efficient systems.\"",
-                q2_name: "Graduation Project Team",
-                q2_role: "Delta University"
             }
         };
 
@@ -835,7 +844,7 @@
                             <span class="text-[10px] font-mono text-mute">${cert.year}</span>
                         </div>
                         <div class="cert-img-wrap cursor-pointer" onclick="openModal('${encodeURIComponent(cert.title)}', '${encodeURIComponent(cert.issuer)}', '${cert.year}', '${cert.id}', '${cert.link}', '${cert.img}')">
-                            <img loading="lazy" decoding="async" src="${cert.img}" alt="${cert.title}" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400'">
+                            <img loading="lazy" decoding="async" src="${cert.img}" alt="${cert.title}">
                         </div>
                         <h3 class="text-xs sm:text-sm font-bold text-cream mb-1 group-hover:text-emeraldglow transition-colors line-clamp-2 min-h-[2.4em]">${cert.title}</h3>
                         <p class="text-[10px] font-mono text-mute mb-4 truncate">Issued by: ${cert.issuer}</p>
@@ -881,31 +890,6 @@
             applyLanguage(currentLang);
             initReveal();
         });
-
-        /* Loader */
-        let prog = 0;
-        const barEl = document.getElementById('loader-bar');
-        const pctEl = document.getElementById('loader-percent');
-        function setProg(v) { barEl.style.width = v + '%'; pctEl.innerText = Math.round(v) + '%'; }
-        const progTimer = setInterval(() => { prog = Math.min(prog + Math.random() * 12, 92); setProg(prog); }, 120);
-
-        function removeLoader() {
-            const loader = document.getElementById('loader');
-            if (loader) loader.remove();
-        }
-        function hideLoader() {
-            clearInterval(progTimer);
-            setProg(100);
-            setTimeout(() => {
-                const loader = document.getElementById('loader');
-                if (!loader) return;
-                loader.style.transition = 'opacity .6s ease';
-                loader.style.opacity = '0';
-                setTimeout(removeLoader, 650);
-            }, 250);
-        }
-        window.addEventListener('DOMContentLoaded', hideLoader);
-        setTimeout(() => { clearInterval(progTimer); removeLoader(); }, 5000);
 
         /* Scroll progress */
         window.addEventListener('scroll', () => {
